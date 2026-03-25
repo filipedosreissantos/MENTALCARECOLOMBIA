@@ -1,0 +1,12 @@
+{
+  "name": "calculadora-node",
+  "version": "1.0.0",
+  "description": "Calculadora bonita em Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

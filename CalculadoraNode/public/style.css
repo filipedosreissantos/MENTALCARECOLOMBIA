@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calculator {
+    width: 340px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.expression {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.45);
+    min-height: 24px;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+}
+
+.result {
+    font-size: 42px;
+    font-weight: 300;
+    color: #ffffff;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    letter-spacing: 1px;
+    transition: font-size 0.2s ease;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    height: 62px;
+    border: none;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+.btn.num {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn.num:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn.num:active {
+    transform: translateY(0);
+}
+
+.btn.func {
+    background: rgba(160, 140, 255, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(160, 140, 255, 0.1);
+}
+
+.btn.func:hover {
+    background: rgba(160, 140, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 80, 200, 0.2);
+}
+
+.btn.func:active {
+    transform: translateY(0);
+}
+
+.btn.op {
+    background: rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    font-size: 24px;
+}
+
+.btn.op:hover {
+    background: rgba(99, 102, 241, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn.op:active {
+    transform: translateY(0);
+}
+
+.btn.op.active {
+    background: rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn.equal {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn.equal:hover {
+    background: linear-gradient(135deg, #7c7ff7, #a78bfa);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+.btn.equal:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+}
+
+.btn.zero {
+    grid-column: span 2;
+}
+
+/* Animação de resultado */
+@keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.result.animate {
+    animation: popIn 0.25s ease;
+}
+
+/* Responsivo */
+@media (max-width: 400px) {
+    .calculator {
+        width: 300px;
+        padding: 16px;
+    }
+
+    .btn {
+        height: 54px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+
+    .result {
+        font-size: 34px;
+    }
+}
